@@ -15,7 +15,7 @@ export default function Home() {
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
             Transform your ideas into beautiful presentations. Speak for 3 minutes, 
-            and we'll create professional slides with AI.
+            and we&apos;ll create professional slides with AI.
           </p>
         </div>
         

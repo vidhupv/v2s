@@ -92,35 +92,45 @@ export function AudioRecorder({ onRecordingComplete }: AudioRecorderProps) {
   };
 
   return (
-    <div className="border border-gray-300 rounded-lg p-6">
-      <div className="text-center space-y-4">
+    <div className="border border-gray-100 rounded-2xl p-8 bg-gray-50">
+      <div className="text-center space-y-6">
         {!audioUrl && (
           <>
-            <div className="w-16 h-16 mx-auto rounded-full border-4 border-red-500 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto rounded-full bg-white border-2 border-gray-200 flex items-center justify-center shadow-sm">
               {isRecording ? (
-                <div className="w-6 h-6 bg-red-500 animate-pulse"></div>
+                <div className="w-6 h-6 bg-red-500 rounded-full animate-pulse"></div>
               ) : (
-                <div className="w-6 h-6 border-l-4 border-l-red-500"></div>
+                <svg className="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C13.1 2 14 2.9 14 4V12C14 13.1 13.1 14 12 14C10.9 14 10 13.1 10 12V4C10 2.9 10.9 2 12 2Z"/>
+                </svg>
               )}
             </div>
             
             {isRecording ? (
               <>
-                <p className="text-red-600 font-medium">Recording...</p>
-                <p className="text-lg font-mono">{formatTime(recordingTime)} / 3:00</p>
+                <div className="space-y-3">
+                  <p className="text-red-600 font-medium text-lg">Recording in progress</p>
+                  <div className="bg-white rounded-xl p-4 border border-gray-200">
+                    <p className="text-2xl font-mono text-gray-900">{formatTime(recordingTime)}</p>
+                    <p className="text-gray-500 text-sm">/ 3:00 max</p>
+                  </div>
+                </div>
                 <button
                   onClick={stopRecording}
-                  className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                  className="px-8 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors font-medium shadow-sm"
                 >
                   Stop Recording
                 </button>
               </>
             ) : (
               <>
-                <p className="text-gray-600">Ready to record</p>
+                <div className="space-y-2">
+                  <p className="text-gray-900 font-medium text-lg">Ready to record</p>
+                  <p className="text-gray-500 text-sm">Click to start your 3-minute presentation</p>
+                </div>
                 <button
                   onClick={startRecording}
-                  className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                  className="px-8 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all font-medium shadow-sm transform hover:scale-105"
                 >
                   Start Recording
                 </button>
@@ -130,30 +140,34 @@ export function AudioRecorder({ onRecordingComplete }: AudioRecorderProps) {
         )}
 
         {audioUrl && (
-          <div className="space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-full bg-green-100 flex items-center justify-center">
-              <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+          <div className="space-y-6">
+            <div className="w-20 h-20 mx-auto rounded-full bg-green-100 border-2 border-green-200 flex items-center justify-center">
+              <svg className="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
             </div>
-            <p className="text-green-600 font-medium">Recording Complete!</p>
-            <p className="text-sm text-gray-600">Duration: {formatTime(recordingTime)}</p>
+            <div className="space-y-2">
+              <p className="text-green-600 font-medium text-lg">Recording Complete!</p>
+              <p className="text-gray-500">Duration: {formatTime(recordingTime)}</p>
+            </div>
             
-            <audio controls className="w-full">
-              <source src={audioUrl} type="audio/wav" />
-              Your browser does not support the audio element.
-            </audio>
+            <div className="bg-white rounded-xl p-4 border border-gray-200">
+              <audio controls className="w-full">
+                <source src={audioUrl} type="audio/wav" />
+                Your browser does not support the audio element.
+              </audio>
+            </div>
             
-            <div className="flex gap-2 justify-center">
+            <div className="flex gap-3 justify-center">
               <button
                 onClick={startRecording}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm"
+                className="px-6 py-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 transition-colors font-medium"
               >
                 Record Again
               </button>
               <button
                 onClick={clearRecording}
-                className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors text-sm"
+                className="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors font-medium"
               >
                 Clear
               </button>
